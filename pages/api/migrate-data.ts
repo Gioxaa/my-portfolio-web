@@ -106,14 +106,14 @@ const designProjects = [
   },
   {
     title: 'RI 79th Anniversary',
-    desc: 'Commemorative design for Indonesia's independence day',
+    desc: 'Commemorative design for Indonesia\'s independence day',
     category: 'Commemorative Design',
     tools: ['Adobe Photoshop', 'Illustrator'],
     color: '#ef4444',
     image: '/images/poster/compressed/ri79.png',
     date: 'August 2023',
     client: 'Community Project',
-    detailedDesc: 'A commemorative design celebrating the 79th anniversary of Indonesia's independence. The design incorporates national symbols and colors while presenting a modern, festive look suitable for various applications including banners, social media posts, and community event materials.',
+    detailedDesc: 'A commemorative design celebrating the 79th anniversary of Indonesia\'s independence. The design incorporates national symbols and colors while presenting a modern, festive look suitable for various applications including banners, social media posts, and community event materials.',
     features: ['National symbolism', 'Versatile formats', 'Festive elements', 'Cultural motifs', 'Scalable design']
   }
 ];
