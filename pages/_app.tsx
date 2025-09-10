@@ -4,8 +4,9 @@ import type { AppProps } from 'next/app';
 import { useEffect } from 'react';
 import Head from 'next/head';
 import { Analytics } from "@vercel/analytics/react";
+import { SessionProvider } from "next-auth/react";
 
-export default function App({ Component, pageProps }: AppProps) {
+export default function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
   useEffect(() => {
     // Import Bootstrap JS only on client side
     require('bootstrap/dist/js/bootstrap.bundle.min.js');
@@ -45,7 +46,7 @@ export default function App({ Component, pageProps }: AppProps) {
   }, []);
 
   return (
-    <>
+    <SessionProvider session={session}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
         <title>Muhammad Reyhan - Portfolio</title>
@@ -56,6 +57,6 @@ export default function App({ Component, pageProps }: AppProps) {
       </Head>
       <Component {...pageProps} />
       <Analytics />
-    </>
+    </SessionProvider>
   );
-} 
+}
