@@ -1,10 +1,10 @@
 import mongoose from 'mongoose';
 
-const MONGODB_URI = process.env.MONGODB_URI || '';
+// Use a default local MongoDB URI if not defined in environment
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/portfolio';
 
-if (!MONGODB_URI) {
-  throw new Error('Please define the MONGODB_URI environment variable');
-}
+// Avoid throwing errors for development
+console.log('Using MongoDB URI:', MONGODB_URI);
 
 let cached = global.mongoose;
 

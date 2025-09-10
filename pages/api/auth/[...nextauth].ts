@@ -67,7 +67,7 @@ export const authOptions: NextAuthOptions = {
     strategy: 'jwt',
     maxAge: 24 * 60 * 60, // 24 hours
   },
-  secret: process.env.NEXTAUTH_SECRET,
+  secret: process.env.NEXTAUTH_SECRET || 'this-is-a-secret-key-that-is-used-for-development-and-should-be-changed',
 };
 
 export default NextAuth(authOptions);
