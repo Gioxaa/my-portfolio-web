@@ -2391,8 +2391,7 @@ section::before {
   .project-card .card-title {
     font-size: 1.1rem;
   }
-}
-@media (max-width: 768px) {
+}@media (max-width: 768px) {
   .project-card .card-body, 
   .project-card .card-footer {
     padding-left: 1rem;
@@ -2559,4 +2558,5 @@ section::before {
     margin: 0.25rem 0;
   }
 } 
+
 

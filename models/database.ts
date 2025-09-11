@@ -6,10 +6,24 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/portfo
 // Avoid throwing errors for development
 console.log('Using MongoDB URI:', MONGODB_URI);
 
-let cached = global.mongoose;
+// Type declaration for global mongoose cache
+interface MongooseCache {
+  conn: typeof mongoose | null;
+  promise: Promise<typeof mongoose> | null;
+}
 
-if (!cached) {
-  cached = global.mongoose = { conn: null, promise: null };
+// Create or get the cached connection
+const globalWithMongoose = global as unknown as {
+  mongoose: MongooseCache | undefined;
+};
+
+let cached: MongooseCache = globalWithMongoose.mongoose || {
+  conn: null,
+  promise: null,
+};
+
+if (!globalWithMongoose.mongoose) {
+  globalWithMongoose.mongoose = cached;
 }
 
 async function dbConnect() {
@@ -22,10 +36,11 @@ async function dbConnect() {
       bufferCommands: false,
     };
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-      return mongoose;
-    });
+    cached.promise = mongoose
+      .connect(MONGODB_URI, opts)
+      .then((mongooseInstance) => mongooseInstance);
   }
+  
   cached.conn = await cached.promise;
   return cached.conn;
 }
